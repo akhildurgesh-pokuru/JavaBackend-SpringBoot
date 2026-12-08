@@ -1,0 +1,56 @@
+<!--
+    Create a simple login form to accept user credentials.
+    Send the credentials to the Spring Boot backend
+    and display the response received from the server.
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+</head>
+
+<body>
+
+    <h2>User Login</h2>
+
+    <input type="text" id="username"
+           placeholder="Username">
+
+    <br><br>
+
+    <input type="password" id="password"
+           placeholder="Password">
+
+    <br><br>
+
+    <button onclick="login()">Login</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function login() {
+
+            // Collect user input
+            const data = {
+                username: document.getElementById("username").value,
+                password: document.getElementById("password").value
+            };
+
+            // Send POST request to Spring Boot
+            const response = await fetch("/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            // Display the backend response
+            document.getElementById("result").textContent =
+                await response.text();
+        }
+    </script>
+
+</body>
+</html>
